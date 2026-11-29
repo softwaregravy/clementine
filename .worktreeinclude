@@ -1,0 +1,6 @@
+# Git-ignored files Claude Code copies from the main checkout into each new
+# worktree (.claude/worktrees/<name>), so a session there can run bin/rspec at
+# once. This lists names only; the files themselves stay out of git.
+.env
+config/master.key
+vendor/bundle/
