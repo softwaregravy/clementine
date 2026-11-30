@@ -89,6 +89,7 @@ bin/rake clementine:daily_run   # the daily run (not written yet — issue #7)
 - Ruby comes from `.ruby-version` (mise locally, `ruby/setup-ruby` in CI, Render at deploy) and bundler enforces it through `ruby file:` in the `Gemfile`.
 - **Gem source is in-tree** at `vendor/bundle/ruby/<abi>/gems/` — read a gem's real API there rather than recalling it.
 - A Claude Code session's shell is non-interactive: no direnv hook, no `mise activate`, so `.envrc` exports do not apply. Call binstubs by path (`bin/rspec`), and expect anything that depends on a shell hook to be absent.
+- **Worktrees** (`.claude/worktrees/<name>`, one per session on Ghost): Claude Code copies `.env`, `config/master.key` and `vendor/bundle/` in from the main checkout, as `.worktreeinclude` lists, so the once-per-clone setup above isn't needed there. Every worktree shares the one local PostgreSQL.
 
 ## Sandbox notes
 
